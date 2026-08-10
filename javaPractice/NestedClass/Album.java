@@ -1,65 +1,70 @@
+package edu.umass;
 import java.util.*;
 
 public class Album{
 	
 	private String name;
 	private String artist;
-	private ArrayList<Song> songs = new ArrayList<>();
 
 	public Album(String name, String artist){
 
 		this.name = name;
 		this.artist = artist;
 	}
+	
+	public class SongList{
 
-	private Song findSong(String name){
+		private ArrayList<Song> songs;
 		
-		for(Song i:songs){
+		private SongList(Song songs){
 
-			if(i.getTitle().equals(name)){
-
-				return i;
-			}
+			songs = new ArrayList<>();
 		}
 
-		return null;
-	}
+		private boolean addSong(Song song){
 
-	public boolean addSong(String title, double duration){
-
-			if(findSong(title) == null){
-
-				Song song = new Song(title,duration);
-				songs.add(song);
-				return true;
+			if(findSong(song.getTitle()) != null){
+				
+				System.out.println("This song already exists in the Album");
+				return false;
 			}else{
 				
-				return false;
+				songs.add(song);
+				System.out.println("This song has been successfully added to the Album");
+				return true;
 			}
-	}
-
-	public boolean addToPlayList(int track, LinkedList<Song> playList){
-
-		if(track>=1 && track<=songs.size()){
-
-			playList.add(songs.get(track-1));
-			return true;
-		}else{
-
-			return false;
 		}
-	}
 
-	public boolean addToPlayList(String name, LinkedList<Song> playList){
 
-		if(findSong(name) != null){
+		private Song findSong(String title){
 
-			playList.add(findSong(name));
-			return true;
-		}else{
+			for(Song i: songs){
+				
+				if(i.getTitle() == title){
+					
+					return i;
+				}
+			}	
 			
-			return false;
+			return null;
 		}
-	}
 
+
+		private Song findSong(int trackNo){
+
+			if(trackNo<1 && trackNo>songs.size()){
+
+				return null;
+			}else if(songs.get(trackNo) != null){
+
+				return songs.get(trackNo);	
+			}else{
+
+				return null;
+			}
+		}
+
+
+		
+	}
 }
