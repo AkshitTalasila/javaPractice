@@ -3,67 +3,99 @@ import java.util.*;
 
 public class Theater{
 
+
 	static class Seat implements Comparable<Seat>{
 
 		private String seatNo;
-		private boolean isReserved;
+		private boolean isOccupied;
+		
+		public Seat(char row,int seat){
 
-		public Seat(char row, int seat){
-
-			String padded = String.format("%03d",seat);
-			this.seatNo = Character.toUpperCase(row)+""+padded;
+			this.seatNo = Character.toUpperCase(row) +String.format("%03d",seat);
 		}
 
+	
 		public String toString(){
 
-			return this.seatNo;
+			return(this.seatNo);
 		}
 
-		public int CompareTo(Seat s){
+		public int compareTo(Seat o){
 
-			return this.seatNo.compareTo(s.seatNo);
-		}	
+			return this.seatNo.compareTo(o.seatNo);
+		}
 	}
-
 
 	private String theaterName;
 	private int seatsPerRow;
-	private NavigableSet<Seat> seats;
+	NavigableSet<Seat> seats;
+		
+	public Theater(String theaterName, int noOfRow, int totalSeatCount){
 
-	public Theater(String theaterName, int noOfRows, int totalSeats){
-
-
-		this.teaterName = theaterName;
-		this.seatsPerRow = (int) totalSeats/noOfRows;
+		this.theaterName = theaterName;
+		this.seatsPerRow = (int)totalSeatCount/noOfRow;
 		seats = new TreeSet<>();
-
-		for(int i=0;i<totalSeats;i++){
-
-			char row = 97+(i/seatsPerRow);
-			int seat = 1+(i%seatsPerRow);
-			seats.add(new Seat(row,seat));
+		for(int i=0;i<totalSeatCount;i++){
+			
+			int row = i/this.seatsPerRow;
+			int seatNumber = i%this.seatsPerRow+1;
+			char seatLetter = (char)('A'+row);
+			seats.add(new Seat(seatLetter, seatNumber));
 		}
 	}
 
 
 	public void printSeatMap(){
 
-		String seperatorLine = "-".repeat(90);
-		System.out.printf("%1$s%n%2$s%n%1$s%n", separatorLine, theatreName);
+
 		
+		int count =0;
+		for(Seat s :seats){
+		
+			if(s.isOccupied){	
+				
+				System.out.print(s+"^");
+			}else{
 
-		int index =0;
-		for(Seat seat: seats){
+				System.out.print(s);
+			}
+			count++;
 
-			System.out.printf("%s%s ", seat, seat.isReserved? "u/2022" :" ");
-			index++;
-			if(index%seatsPerRow ==0){
+			if(count%this.seatsPerRow ==0){
+		
+				System.out.println();
+			}else{
 
-				System.out.println();				
+				System.out.print(" ");
+			}
+		}
+	}
+
+
+	public String reserve(char row, int seat){
+
+		Seat check = new Seat(row,seat);
+		
+		Seat returned = seats.floor(check);
+			
+		if(returned == null){
+
+			return ("No such Seat Available");
+		}else if(!(returned.toString().equals(check.toString()))){
+
+			return("No such seat Available");
+		}else if(returned.toString().equals(check.toString())){
+
+			if(returned.isOccupied == true){
+
+				return("Seat is already occupied");
+			}else{
+
+				returned.isOccupied = true;
+				return("Seat has been Reserved");
 			}
 		}
 
+		return null;
 	}
-
-	
 }
